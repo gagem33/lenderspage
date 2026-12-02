@@ -162,7 +162,7 @@ Seeded from the current app. **Gage: correct and extend this — it's the sectio
 | Bank of America | Experian only (FICO Auto v8). 720+ for >75mo. File depth: 4yrs, 4 trade lines. |
 | Chase | All BKs must be discharged. Middle score. |
 | PNC | PNC Custom Score + Experian FICO 09. Tier 0 = 800+. |
-| Driveway (DFC) | Equifax FICO 8. P-tiers. Flat fee needs 580+. Sheet dated Aug 2025 — oldest in set. |
+| Driveway (DFC) | Equifax FICO 8. P-tiers. Flat fee needs 580+. Sheet rev 4/27/2026 (replaced Aug 2025 on 12/2/26). Loans over $75K follow a separate Over 75K guide. |
 | CPS | No min score. ICON+ uses Vantage ≥660, not FICO. Multiple program names within tiers. |
 | U.S. Bank | Joint: one ≥675 and none <650 or system decline. Dealer Flex Rate Program. |
 | Flagship | Tier-based, live analyst decisions. |
