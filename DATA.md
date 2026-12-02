@@ -27,13 +27,13 @@ Audit basis: `lenders.json` on `main`, 20 lenders. Current-state audit pulled 20
 | bofa | Bank of America | Prime | June 18, 2026 |
 | chase | Chase Auto | Prime | May 10, 2026 |
 | pnc | PNC Bank | Prime | March 16, 2026 |
-| dfc | Driveway Finance | Prime | August 13, 2025 |
+| dfc | Driveway Finance | Prime | April 27, 2026 |
 | cps | Consumer Portfolio Services | Sub-Prime | January 1, 2026 |
 | usbank | U.S. Bank | Prime | April 1, 2026 |
 | flagship | Flagship Credit | Sub-Prime | July 2026 |
 | santander | Santander | Full-Spectrum | June 1, 2026 |
 
-Segment counts: Prime 7 · Near-Prime 4 · Sub-Prime 5 · Prime+ 1 · Deep Sub-Prime 1 · Full-Spectrum 1 · All Tiers (0–9) 1. Oldest sheet: Driveway Finance (Aug 2025) — flag for re-verification.
+Segment counts: Prime 7 · Near-Prime 4 · Sub-Prime 5 · Prime+ 1 · Deep Sub-Prime 1 · Full-Spectrum 1 · All Tiers (0–9) 1. Driveway Finance was the oldest sheet (Aug 2025) until the 4/27/2026 sheet arrived on 2026-12-02.
 
 ### 1.2 Top-level fields per lender (as stored today)
 
