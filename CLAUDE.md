@@ -98,6 +98,7 @@ The repo holds a committed copy of the md files. Drive is the master; when they 
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-02 | **Kia December bulletins applied** | KFA 2026-179 / 180 / 181 + Customer Cash 122026 CC - CESTW (Dec 1 2026 – Jan 4 2027, fund by Jan 18). 179 was parsed and diffed against the stored 164u rows: all 216 rates identical, only MY27 Sportage K506 bonus moved $1,000 → $750. 2026-180 model-code exceptions (MY26 Carnival, K4, Sportage; MY26/27 Sportage Hybrid) are on the site for the first time — 165 was never loaded. Seltos Hybrid added (K500 only). PHEV 176 / EV 173 kept from November. Source of truth: Work Brain 07 Kia Programs doc. |
 | 2026-09-23 | Home is Paper Terminal, not the Orbit field | Gage does not want the constellation / map / signal view at the desk. Day default is warm paper, ink type, terracotta rules. Ranking stays on the typed core. Desk Intel / web scrape is a follow-up, not this pass. |
 | 2026-09-03 | HUD command bar filters hard fails; open card is a constraint scan | Mid-deal the first question is "who can buy this", not "scroll the HTML". Search still hits every field. Compare stays a tool, not the home. |
 | 2026-09-03 | Kia September dates in, rates not guessed | Bulletins 2026-128/129 are on file. EXTRACTION_GUIDE §9: do not take a KFA grid from the text layer. Warning until the follow-up extraction. |
