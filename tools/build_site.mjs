@@ -14,6 +14,9 @@
 //   preview -> same as build, but from private/preview.src.html into preview.html
 //             (its own remembered-device key, so unlocking it does not log out
 //             index.html) plus preview-src.enc. index.html and site-src.enc are untouched.
+//   brain   -> builds private/brain.src.html (+ private/brain.engine.js and lenders.json)
+//             into brain.html, its own remembered-device key, and refreshes site-src.enc
+//             so the brain source is in the encrypted backup. index.html is untouched.
 // Usage: node tools/build_site.mjs build --password-file /path/PASSWORD.txt
 //        node tools/build_site.mjs unpack --password-file /path/PASSWORD.txt
 import fs from 'node:fs';
@@ -59,6 +62,8 @@ if (cmd === 'unpack') {
 // ---- build the single plaintext page
 const read = (p) => fs.readFileSync(p, 'utf8');
 const PREVIEW = cmd === 'preview';
+const BRAIN = cmd === 'brain';
+if (BRAIN) { buildBrain(); process.exit(0); }
 let html = read(path.join(PRIV, PREVIEW ? 'preview.src.html' : 'index.src.html'));
 const css = read(path.join(ROOT, 'routeone.css'));
 const js = read(path.join(ROOT, 'routeone.js'));
@@ -111,3 +116,26 @@ const tgz = execFileSync('tar', ['-czf', '-', '-C', ROOT, 'private']);
 const b = encrypt(tgz);
 fs.writeFileSync(path.join(ROOT, BAK), JSON.stringify({ v: 1, iter: ITER, salt: b.salt.toString('base64'), iv: b.iv.toString('base64'), ct: b.ct.toString('base64') }));
 console.log(OUT, fs.statSync(path.join(ROOT, OUT)).size, 'bytes;', BAK, fs.statSync(path.join(ROOT, BAK)).size, 'bytes');
+
+// ---- Deal Brain page (DRAFT, separate from the desk page)
+function buildBrain() {
+  let html = read(path.join(PRIV, 'brain.src.html'));
+  const eng = read(path.join(PRIV, 'brain.engine.js'));
+  const data = { 'lenders.json': JSON.parse(read(path.join(PRIV, 'lenders.json'))) };
+  const safe = (s) => s.replace(/<\/(script)/gi, '<\\/$1');
+  const dataJs = JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+  const tag = '<script src="brain.engine.js"></script>';
+  if (!html.includes(tag) || !html.includes('<head>')) throw new Error('brain: pattern not found');
+  html = html.replace(tag, () => `<script>\n${safe(eng)}\n</script>`);
+  html = html.replace('<head>', () => `<head>\n<script>window.__LH_DATA__ = ${dataJs};</script>`);
+  const page = encrypt(zlib.gzipSync(Buffer.from(html, 'utf8'), { level: 9 }));
+  const payload = JSON.stringify({ v: 1, iter: ITER, salt: page.salt.toString('base64'), iv: page.iv.toString('base64'), ct: page.ct.toString('base64') });
+  let tpl = read(path.join(ROOT, 'tools', 'gate.template.html'));
+  if (!/__LH_PAYLOAD__/.test(tpl) || !tpl.includes("'lenderhub.key.'")) throw new Error('brain: template pattern not found');
+  tpl = tpl.split("'lenderhub.key.'").join("'lenderhub.bkey.'").replace('<title>LenderHub</title>', '<title>Deal Brain</title>');
+  fs.writeFileSync(path.join(ROOT, 'brain.html'), tpl.replace('__LH_PAYLOAD__', () => payload));
+  const tgz = execFileSync('tar', ['-czf', '-', '-C', ROOT, 'private']);
+  const b = encrypt(tgz);
+  fs.writeFileSync(path.join(ROOT, 'site-src.enc'), JSON.stringify({ v: 1, iter: ITER, salt: b.salt.toString('base64'), iv: b.iv.toString('base64'), ct: b.ct.toString('base64') }));
+  console.log('brain.html', fs.statSync(path.join(ROOT, 'brain.html')).size, 'bytes; site-src.enc refreshed');
+}
